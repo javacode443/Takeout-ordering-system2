@@ -1,0 +1,67 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">菜品名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.caipinmingcheng==true}}"  placeholder="菜品名称" model:value="{{caipinmingcheng}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">用户账号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.yonghuzhanghao==true}}"  placeholder="用户账号" model:value="{{yonghuzhanghao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">手机号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shoujihao==true}}"  placeholder="手机号" model:value="{{shoujihao}}" />
+    </view>
+    <view class="item-box"  >
+        <view class="item-label">配送时间</view>
+        <view class="down-item-picker"  bindtap="onpeisongshijianTap">
+            <view class="down-item-picker-text">         {{peisongshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showpeisongshijian}}" bind:dateHandler="peisongshijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">骑手账号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.qishouzhanghao==true}}"  placeholder="骑手账号" model:value="{{qishouzhanghao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">骑手姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.qishouxingming==true}}"  placeholder="骑手姓名" model:value="{{qishouxingming}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">手机号码</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shoujihaoma==true}}"  placeholder="手机号码" model:value="{{shoujihaoma}}" />
+    </view>
+<view class="item-box">
+    <view class="item-label" >收货状态</view>
+    <picker   class="down-item-picker"   disabled="true"   bindchange="shouhuozhuangtaiChange" value="{{shouhuozhuangtaiIndex}}"  range="{{shouhuozhuangtaiList}}">
+                <view class="down-item-picker-text">
+                    {{shouhuozhuangtaiIndex||shouhuozhuangtaiIndex==0?shouhuozhuangtaiList[shouhuozhuangtaiIndex]:"请选择收货状态"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box"  >
+    <view class="item-label">地址</view>
+
+    <textarea model:value="{{dizhi}}" placeholder="地址"     data-info="{{dizhi}}" maxlength="300" id="dizhi"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

@@ -1,0 +1,96 @@
+<view class="index-container">
+    <view class="content">
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#6484ff30'   indicator-active-color="#6484ff"   autoplay="{{true}}"  circular="{{true}}">
+        <swiper-item class="swiper-item"  wx:for="{{swiperList}}" wx:if="{{index<=2}}" wx:key="{{index}}"       >
+            <image src="{{item.img}}" mode="aspectFill"   class="swiper-img"></image>
+            <view   wx:if="true"  class="swiper-title">{{item.title}}</view>
+        </swiper-item>
+    </swiper>
+
+<!-- 菜单栏menu -->
+
+
+        <view wx:if="{{true}}"   class="grid-box">
+            <view  wx:for="{{frontMenuList}}" wx:key="index" class="grid-box-item"  data-item="{{item}}"   bind:tap="menuTap">
+                <view >
+                    <text class="iconfont {{item.fontClass}} grid-icon" />
+                                        <text class="item-munu" >{{item.menu}}</text>
+                </view>
+            </view>
+        </view>
+
+
+<!-- 商品推荐 -->
+    <!-- 商品推荐 -->
+<view class="recommend-max-box">
+    <view class="title">
+        <text class="title-text">菜品信息推荐</text>
+    </view>
+    <view class="recommend-list-one-box">
+<view class="recommend-one-item-box"
+      catchtap="toDetail" data-tablename="caipinxinxi" data-item="{{item}}"   wx:for="{{caipinxinxiList}}"  wx:key="index">
+    <image  src="{{item.tupian}}" mode="aspectFill" class="recommend-img-one"/>
+<view  class="recommend-title-one" >菜品名称:{{item.caipinmingcheng}}</view>
+<view  class="recommend-title-one" >价格:{{item.price}}</view>
+
+</view>
+</view>
+
+</view>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 新闻资讯 -->
+<view wx:if="{{false && 3 == 3}}" class="idea newsIdea" >
+<view  class="news-box1">走的够远，才懂得前方依旧长路漫漫</view>
+<view  class="news-box2"></view>
+<view class="news-box3"></view>
+<view  class="news-box4"></view>
+</view>
+<view class="news-box">
+
+
+    <view class="news-title-box">
+        <view class="news-title-text">美食资讯</view>
+        <text class="news-title-more" bind:tap="toNewsList">更多</text>
+    </view>
+    <!--  默认样式1ok,2ok,3ok,4ok-->
+
+<!--  默认样式5ok-->
+
+<!--  默认样式6ok-->
+<view class="news-list-box">
+    <view   class="news-list-item" wx:for="{{newsList}}" bind:tap="toNewsDetail" data-id="{{item.id}}" wx:key="index">
+        <view  class="dian"></view>
+        <view class="list-item-title">{{item.title}}</view>
+        <text class="iconfont icon-gengduo1 news-icon" />
+    </view>
+</view>
+
+    <!--  默认样式7ok-->
+
+
+
+    <!--  默认样式8ok-->
+
+
+
+</view>
+
+    
+
+
+
+    </view>
+</view>

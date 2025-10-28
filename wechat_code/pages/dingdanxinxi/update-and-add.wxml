@@ -1,0 +1,79 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">订单编号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.dingdanbianhao==true}}"  placeholder="订单编号" model:value="{{dingdanbianhao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">商家名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shangjiamingcheng==true}}"  placeholder="商家名称" model:value="{{shangjiamingcheng}}" />
+    </view>
+<view class="item-box">
+    <view class="item-label" >菜品分类</view>
+    <picker   class="down-item-picker"     bindchange="caipinfenleiChange" value="{{caipinfenleiIndex}}"  range="{{caipinfenleiList}}">
+                <view class="down-item-picker-text">
+                    {{caipinfenleiIndex||caipinfenleiIndex==0?caipinfenleiList[caipinfenleiIndex]:"请选择菜品分类"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">菜品名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.caipinmingcheng==true}}"  placeholder="菜品名称" model:value="{{caipinmingcheng}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">数量</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shuliang==true}}"  placeholder="数量" model:value="{{shuliang}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">价格</view>
+        <input  class="item-input" type="text"  disabled="{{ro.jiage==true}}"  placeholder="价格" model:value="{{jiage}}" />
+    </view>
+    <view class="item-box"  >
+        <view class="item-label">下单时间</view>
+        <view class="down-item-picker"  bindtap="onxiadanshijianTap">
+            <view class="down-item-picker-text">         {{xiadanshijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showxiadanshijian}}" bind:dateHandler="xiadanshijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">用户账号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.yonghuzhanghao==true}}"  placeholder="用户账号" model:value="{{yonghuzhanghao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">用户姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.yonghuxingming==true}}"  placeholder="用户姓名" model:value="{{yonghuxingming}}" />
+    </view>
+<view class="item-box">
+    <view class="item-label" >状态</view>
+    <picker   class="down-item-picker"   disabled="true"   bindchange="zhuangtaiChange" value="{{zhuangtaiIndex}}"  range="{{zhuangtaiList}}">
+                <view class="down-item-picker-text">
+                    {{zhuangtaiIndex||zhuangtaiIndex==0?zhuangtaiList[zhuangtaiIndex]:"请选择状态"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box"  >
+    <view class="item-label">地址</view>
+
+    <textarea model:value="{{dizhi}}" placeholder="地址"     data-info="{{dizhi}}" maxlength="300" id="dizhi"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

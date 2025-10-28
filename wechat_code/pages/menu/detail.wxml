@@ -1,0 +1,43 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+<view class="detail-box">
+
+
+
+
+
+
+<view class="detail-item-box">
+<view class="detail-item-label">菜单</view>
+<view class="detail-item-text">{{detailList.menujson}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+
+<button      bind:tap="addCart"  class="addCart">加入购物车</button>
+
+
+
+
+</view>
+
+</view>
+</view>

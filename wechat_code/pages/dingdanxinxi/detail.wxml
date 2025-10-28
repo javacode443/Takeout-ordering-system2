@@ -1,0 +1,129 @@
+<view class="detail-container">
+<view class="content"   bind:tap="authTap">
+
+
+
+
+<swiper indicator-dots="{{true}}" autoplay="{{true}}" interval="{{5000}}" class="swiper" vertical="{{false}}" interval="{{5000}}" duration="{{500}}"  indicator-color='#6484ff30'   indicator-active-color="#ffffff"   autoplay="{{true}}"  circular="{{true}}">
+<swiper-item class="swiper-item"  wx:for="{{picture}}"   wx:key="{{index}}">
+    <image src="{{baseURL+item}}" mode="aspectFit"   class="swiper-img"></image>
+    <view   wx:if="$conf.menu.flag"  class="swiper-title">{{item.title}}</view>
+</swiper-item>
+</swiper>
+
+
+
+
+
+
+
+
+
+<view class="detail-box">
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">订单编号：</view>
+<view class="detail-item-text">{{detailList.dingdanbianhao}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">商家名称：</view>
+<view class="detail-item-text">{{detailList.shangjiamingcheng}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">菜品分类：</view>
+<view class="detail-item-text">{{detailList.caipinfenlei}}</view>
+</view>
+
+
+<view class="detail-detail-img-box">
+<view class="detail-item-label">图片：</view>
+<image class="detail-detail-img-img" wx:if="detailList.tupian"  src="{{baseURL+picture[0]}}"></image>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">菜品名称：</view>
+<view class="detail-item-text">{{detailList.caipinmingcheng}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">数量：</view>
+<view class="detail-item-text">{{detailList.shuliang}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">价格：</view>
+<view class="detail-item-text">{{detailList.jiage}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">下单时间：</view>
+<view class="detail-item-text">{{detailList.addtime}}</view>
+</view>
+<view class="detail-item-box" >
+<view class="detail-item-label">用户账号：</view>
+<view class="detail-item-text">{{detailList.yonghuzhanghao}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">用户姓名：</view>
+<view class="detail-item-text">{{detailList.yonghuxingming}}</view>
+</view>
+
+
+<view class="detail-item-box" >
+<view class="detail-item-label">状态：</view>
+<view class="detail-item-text">{{detailList.zhuangtai}}</view>
+</view>
+
+
+
+
+
+
+<view class="detail-item-box">
+<view class="detail-item-label">地址</view>
+<view class="detail-item-text">{{detailList.dizhi}}</view>
+</view>
+
+
+
+
+
+
+
+
+
+</view>
+
+
+
+
+
+
+
+
+<view class="operate-box">
+<button  class="common-btn"  wx:if="{{peisongxinxiShow}}"
+     data-info="peisongxinxi,'','',''" bind:tap="onAcrossTap" >
+配送
+</button>
+    <button  class="common-btn"  wx:if="{{!peisongxinxiShow}}"
+             data-info="peisongxinxi,'','',''" bind:tap="onAcrossTap" >
+        配送
+    </button>
+<button class="pay" bind:tap="onPayTap" wx:if="{{detailList.ispay=='支付'}}">支付</button>
+<button class="pay" bind:tap="onPayTap" wx:if="{{detailList.ispay=='未支付'}}">未支付</button>
+<button class="pay" bind:tap="onPayTap"    wx:if="{{detailList.ispay=='已支付'}}">已支付</button>
+
+
+
+
+
+
+
+</view>
+
+</view>
+</view>

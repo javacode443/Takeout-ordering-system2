@@ -1,0 +1,24 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+<view class="item-box"  >
+    <view class="item-label">菜单</view>
+
+    <textarea model:value="{{menujson}}" placeholder="菜单"     data-info="{{menujson}}" maxlength="300" id="menujson"></textarea>
+</view>
+
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

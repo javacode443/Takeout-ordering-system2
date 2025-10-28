@@ -1,0 +1,53 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">商家名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shangjiamingcheng==true}}"  placeholder="商家名称" model:value="{{shangjiamingcheng}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">菜品名称</view>
+        <input  class="item-input" type="text"  disabled="{{ro.caipinmingcheng==true}}"  placeholder="菜品名称" model:value="{{caipinmingcheng}}" />
+    </view>
+<view class="item-box">
+    <view class="item-label" >菜品分类</view>
+    <picker   class="down-item-picker"     bindchange="caipinfenleiChange" value="{{caipinfenleiIndex}}"  range="{{caipinfenleiList}}">
+                <view class="down-item-picker-text">
+                    {{caipinfenleiIndex||caipinfenleiIndex==0?caipinfenleiList[caipinfenleiIndex]:"请选择菜品分类"}}
+                </view>
+    </picker>
+</view>
+<view class="item-box"    bindtap="uploadtupian">
+    <view   class="item-label">图片</view>
+    <image  src="{{tupianPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+    <view class="item-box">
+        <view class="item-label">数量</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shuliang==true}}"  placeholder="数量" model:value="{{shuliang}}" />
+    </view>
+    <view class="item-box"  >
+        <view class="item-label">上架时间</view>
+        <view class="down-item-picker"  bindtap="onshangjiashijianTap">
+            <view class="down-item-picker-text">         {{shangjiashijian}}</view>
+        </view>
+    </view>
+    <com-date isShowPicker="{{showshangjiashijian}}" bind:dateHandler="shangjiashijianTap"></com-date>
+    <view class="item-box">
+        <view class="item-label">价格</view>
+        <input  class="item-input" type="text"  disabled="{{ro.price==true}}"  placeholder="价格" model:value="{{price}}" />
+    </view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>

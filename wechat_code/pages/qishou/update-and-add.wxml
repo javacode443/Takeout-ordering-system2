@@ -1,0 +1,46 @@
+
+<view class="update-container">
+ <view class="content">
+     <view class="form-box">
+    <view class="item-box">
+        <view class="item-label">骑手账号</view>
+        <input  class="item-input" type="text"  disabled="{{ro.qishouzhanghao==true}}"  placeholder="骑手账号" model:value="{{qishouzhanghao}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">骑手密码</view>
+        <input  class="item-input" type="text"  disabled="{{ro.qishoumima==true}}"  placeholder="骑手密码" model:value="{{qishoumima}}" />
+    </view>
+    <view class="item-box">
+        <view class="item-label">骑手姓名</view>
+        <input  class="item-input" type="text"  disabled="{{ro.qishouxingming==true}}"  placeholder="骑手姓名" model:value="{{qishouxingming}}" />
+    </view>
+<view class="item-box"    bindtap="uploadtouxiang">
+    <view   class="item-label">头像</view>
+    <image  src="{{touxiangPath}}" mode="aspectFill"  class="item-img"></image>
+</view>
+<view class="item-box">
+    <view class="item-label" >性别</view>
+    <picker   class="down-item-picker"     bindchange="xingbieChange" value="{{xingbieIndex}}"  range="{{xingbieList}}">
+                <view class="down-item-picker-text">
+                    {{xingbieIndex||xingbieIndex==0?xingbieList[xingbieIndex]:"请选择性别"}}
+                </view>
+    </picker>
+</view>
+    <view class="item-box">
+        <view class="item-label">手机号码</view>
+        <input  class="item-input" type="text"  disabled="{{ro.shoujihaoma==true}}"  placeholder="手机号码" model:value="{{shoujihaoma}}" />
+    </view>
+     </view>
+
+
+     <view class="btn-box">
+
+
+
+  <button     class="submit-btn" bindtap="submit">提交</button>
+     </view>
+
+
+    </view>
+
+</view>
